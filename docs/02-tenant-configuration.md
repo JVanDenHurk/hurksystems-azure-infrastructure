@@ -120,34 +120,49 @@ administrative operations.
 - [x] Emergency administrator role verified
 - [x] Azure resource access elevation disabled for daily administrator
 
+## Validation
+
+The following checks were performed:
+
+- [x] Azure Pay-As-You-Go subscription created.
+- [x] Subscription renamed according to the naming convention.
+- [x] Subscription status verified as active.
+- [x] Monthly budget configured.
+- [x] Budget alert thresholds configured.
+- [x] Email notification recipient configured.
+- [x] Current expenditure verified as A$0.00 AUD.
+
+### Budget Validation
+
+![Azure Budget List](../screenshots/01-subscription-and-cost-management/budget-list.png)
+
+### Billing Overview
+
+![Azure Billing Overview](../screenshots/01-subscription-and-cost-management/billing-overview.png)
+
 ## Limitations
 
-Microsoft Entra ID Free was selected to minimise
-operational costs within the sandbox environment.
+Azure budgets provide expenditure monitoring and
+notifications rather than hard spending limits.
 
-Advanced identity governance capabilities, including
-Conditional Access and Privileged Identity Management,
-were not implemented due to licensing requirements.
+Resources may continue to incur charges after the
+configured budget threshold has been exceeded.
 
-Individual MFA registration across all accounts and
-emergency access recovery testing were not performed
-as part of this phase.
+Budget notification delivery has not been tested.
+
+Additional governance controls will be introduced
+during Phase 04 – Azure Governance to help minimise
+the risk of unexpected expenditure.
 
 ## Outcome
 
-The HurkSystems Microsoft Entra ID tenant has been
-configured with baseline identity security controls,
-a dedicated primary domain and separate administrative
-accounts.
+A dedicated Azure sandbox subscription was established
+with a consistent naming convention and baseline
+cost management controls.
 
-This establishes the identity foundation required
-for subsequent Azure infrastructure deployment
-and access management.
+This provides the foundation for subsequent identity,
+governance and infrastructure configuration.
 
 ## Next Phase
 
-Phase 03 – Identity and Access Management
-
-The next phase will focus on security groups,
-user management, Azure RBAC and resource access
-permissions.
+[Phase 02 – Tenant Configuration](02-tenant-configuration.md)

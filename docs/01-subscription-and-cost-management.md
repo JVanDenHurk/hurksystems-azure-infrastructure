@@ -1,4 +1,3 @@
-
 # 01 – Subscription and Cost Management
 
 ## Overview
@@ -47,7 +46,8 @@ A monthly budget was configured to monitor Azure spending and provide notificati
 |---|---|
 | Budget name | `budget-hurksystems-sandbox` |
 | Scope | Billing profile |
-| Budget amount | A$1.00 AUD |
+| Budget amount | A$1.00 |
+| Currency | AUD |
 | Reset period | Monthly |
 | Alert type | Actual cost |
 | Alert thresholds | 1%, 50%, 80%, 100% |
@@ -75,9 +75,11 @@ The instance identifier `001` allows for future expansion if additional subscrip
 
 A low monthly budget was established to provide early notification of unexpected resource consumption.
 
-The budget was configured at the billing profile scope to align cost monitoring with the organisation's billing structure.
+The budget was configured at the billing profile scope to monitor expenditure across subscriptions associated with the billing profile.
 
 Actual cost alerts were configured at multiple thresholds to provide progressive expenditure notifications.
+
+Billing profile scope was selected to provide centralised cost monitoring rather than restricting the budget to an individual subscription.
 
 ## Validation
 
@@ -92,7 +94,7 @@ The following checks were performed:
 - [x] Budget currency verified as AUD.
 - [x] Budget alert thresholds configured.
 - [x] Email notification recipient configured.
-- [x] Expenditure verified as A$0.00 AUD at the time of validation.
+- [x] Expenditure verified as A$0.00 at the time of validation.
 
 ### Budget List
 
@@ -108,15 +110,34 @@ Azure budgets provide expenditure monitoring and notifications rather than hard 
 
 Resources may continue to incur charges after the configured budget threshold has been exceeded.
 
+Budget alerts are based on reported expenditure and may not reflect resource consumption in real time.
+
 Budget notification delivery has not been tested.
 
+The budget operates at billing profile scope rather than subscription scope. Access to subscription-level Cost Management does not automatically grant access to billing-profile budgets or billing information.
+
 Additional governance controls will be introduced during Phase 04 – Azure Governance to help minimise the risk of unexpected expenditure.
+
+## AZ-104 Alignment
+
+This phase supports the Manage Azure identities and governance objective of the Microsoft Azure Administrator (AZ-104) certification.
+
+Relevant skills include:
+
+- Managing Azure subscriptions.
+- Configuring Azure budgets.
+- Monitoring Azure expenditure.
+- Configuring cost management alerts.
+- Understanding Azure billing and management scopes.
+- Understanding the limitations of Azure cost management controls.
 
 ## Outcome
 
 A dedicated Azure sandbox subscription was established with a consistent naming convention and baseline cost management controls.
 
-The subscription and budget configuration provide the foundation for subsequent identity management, governance and infrastructure deployment.
+The subscription configuration and monthly budget provide a foundation for controlled infrastructure deployment, identity management and cloud governance.
+
+All planned configuration and validation activities for this phase have been completed. Budget notification delivery remains an acknowledged limitation.
 
 ## Next Phase
 
